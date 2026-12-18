@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Passion Café — maitsed sünnivad tunnetega. Kohvik-restoran Pärnu südames." />
+  <title>Passion Café — Pärnu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --wine:#5d111f;
+      --wine-2:#761a2a;
+      --deep:#1d1114;
+      --cream:#f5efe7;
+      --paper:#fbf8f3;
+      --gold:#b99a68;
+      --gold-light:#d6bf97;
+      --muted:#7d706d;
+      --line:rgba(93,17,31,.15);
+      --white:#fff;
+      --shadow:0 30px 80px rgba(43,16,23,.18);
+      --serif:"Cormorant Garamond", Georgia, serif;
+      --sans:"Manrope", Arial, sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--deep);
+      background:var(--paper);
+      font-family:var(--sans);
+      font-weight:400;
+      overflow-x:hidden;
+    }
+    body.menu-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    button{font:inherit}
+    ::selection{background:var(--wine);color:white}
+
+    .noise{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.025;
+      z-index:1000;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
+
+    .nav{
+      position:absolute;
+      top:0; left:0; right:0;
+      z-index:50;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:26px 5.2vw;
+      color:#fff;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:12px;
+      font-weight:600;
+    }
+    .brand-mark{
+      width:42px;height:42px;border:1px solid rgba(255,255,255,.55);
+      border-radius:50%;
+      display:grid;place-items:center;
+      font-family:var(--serif);
+      font-size:20px;
+      font-style:italic;
+      letter-spacing:0;
+    }
+    .nav-links{
+      display:flex;align-items:center;gap:34px;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.13em;
+    }
+    .nav-links a{position:relative;opacity:.9}
+    .nav-links a:after{
+      content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;
+      background:var(--gold-light);transition:.35s ease;
+    }
+    .nav-links a:hover:after{right:0}
+    .nav-cta{
+      border:1px solid rgba(255,255,255,.52);
+      padding:13px 19px;
+      border-radius:100px;
+      transition:.3s;
+    }
+    .nav-cta:hover{background:#fff;color:var(--wine)}
+    .menu-btn{display:none;background:none;border:0;color:#fff;padding:8px;cursor:pointer}
+    .menu-btn span{display:block;width:26px;height:1px;background:currentColor;margin:6px 0}
+
+    .hero{
+      min-height:100svh;
+      position:relative;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      background:var(--deep);
+      color:white;
+    }
+    .hero-bg{
+      position:absolute;inset:0;overflow:hidden;
+    }
+    .hero-bg img{
+      transform:scale(1.04);
+      filter:saturate(.87) contrast(1.02);
+      animation:heroZoom 13s ease-out both;
+    }
+    @keyframes heroZoom{to{transform:scale(1.10)}}
+    .hero-bg:after{
+      content:"";
+      position:absolute;inset:0;
+      background:
+        linear-gradient(90deg, rgba(26,10,15,.90) 0%, rgba(44,13,21,.67) 48%, rgba(20,9,12,.28) 100%),
+        linear-gradient(0deg, rgba(19,8,11,.55) 0%, transparent 50%);
+    }
+    .hero-content{
+      position:relative;z-index:2;
+      padding:160px 6vw 80px;
+      align-self:center;
+      max-width:850px;
+    }
+    .eyebrow{
+      display:flex;align-items:center;gap:13px;
+      color:var(--gold-light);
+      text-transform:uppercase;letter-spacing:.22em;
+      font-size:11px;
+      margin-bottom:28px;
+    }
+    .eyebrow:before{content:"";width:42px;height:1px;background:currentColor}
+    h1{
+      font-family:var(--serif);
+      font-weight:400;
+      font-size:clamp(74px, 10.2vw, 168px);
+      line-height:.70;
+      letter-spacing:-.045em;
+      margin:0;
+    }
+    h1 .small{
+      display:block;
+      font-size:.28em;
+      line-height:1;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      margin:22px 0 16px 6px;
+      font-family:var(--sans);
+      font-weight:300;
+    }
+    h1 em{
+      font-weight:400;
+      color:var(--cream);
+    }
+    .hero-copy{
+      max-width:530px;
+      font-size:15px;
+      line-height:1.8;
+      color:rgba(255,255,255,.78);
+      margin:34px 0 38px;
+    }
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:52px;padding:0 25px;border-radius:100px;
+      text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:600;
+      transition:.35s ease;border:1px solid transparent;
+    }
+    .btn-gold{background:var(--gold-light);color:#2f1b1d}
+    .btn-gold:hover{background:white;transform:translateY(-2px)}
+    .btn-ghost{border-color:rgba(255,255,255,.38);color:#fff}
+    .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.09)}
+    .arrow{font-size:16px;transition:.3s}
+    .btn:hover .arrow{transform:translateX(4px)}
+
+    .hero-side{
+      position:relative;z-index:2;
+      align-self:end;
+      justify-self:end;
+      padding:0 4.5vw 58px 20px;
+      text-align:right;
+    }
+    .hero-side .line{
+      height:1px;width:110px;background:rgba(255,255,255,.35);
+      margin:0 0 15px auto;
+    }
+    .hero-side strong{
+      display:block;font-family:var(--serif);font-weight:400;
+      font-size:29px;line-height:1.1;
+    }
+    .hero-side span{
+      display:block;margin-top:7px;color:rgba(255,255,255,.65);font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+    }
+
+    .marquee{
+      overflow:hidden;background:var(--wine);color:#fff;border-top:1px solid rgba(255,255,255,.13);
+      padding:17px 0;
+    }
+    .marquee-track{
+      width:max-content;display:flex;animation:marquee 24s linear infinite;
+      font-family:var(--serif);font-size:22px;font-style:italic;letter-spacing:.03em;
+    }
+    .marquee span{display:flex;align-items:center;white-space:nowrap}
+    .marquee span:after{content:"✦";font-family:Arial,sans-serif;font-size:8px;margin:0 28px;color:var(--gold-light)}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+
+    .section{padding:120px 6vw}
+    .intro{
+      display:grid;
+      grid-template-columns:.85fr 1.15fr;
+      gap:9vw;
+      align-items:start;
+      background:var(--paper);
+    }
+    .section-label{
+      color:var(--wine);
+      text-transform:uppercase;letter-spacing:.2em;
+      font-size:10px;font-weight:600;
+      display:flex;align-items:center;gap:12px;
+    }
+    .section-label:before{content:"";width:34px;height:1px;background:var(--gold)}
+    .intro h2,.events h2,.contact h2{
+      font-family:var(--serif);
+      font-weight:400;
+      font-size:clamp(50px, 6.1vw, 92px);
+      line-height:.91;
+      letter-spacing:-.035em;
+      margin:22px 0 0;
+    }
+    .intro h2 em,.events h2 em{color:var(--wine);font-weight:400}
+    .intro-copy{
+      border-top:1px solid var(--line);
+      padding-top:25px;
+      margin-top:31px;
+      max-width:610px;
+    }
+    .intro-copy p{font-size:15px;line-height:1.9;color:#625755;margin:0 0 22px}
+    .quote{
+      font-family:var(--serif);
+      font-size:31px!important;
+      line-height:1.25!important;
+      color:var(--deep)!important;
+      font-style:italic;
+    }
+
+    .feature{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      min-height:760px;
+      background:var(--cream);
+    }
+    .feature-main{position:relative;overflow:hidden;min-height:720px}
+    .feature-main img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+    .feature:hover .feature-main img{transform:scale(1.035)}
+    .feature-main:after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(0deg,rgba(20,7,10,.62),transparent 50%);
+    }
+    .feature-caption{
+      position:absolute;z-index:2;left:5vw;bottom:55px;color:#fff;max-width:510px;
+    }
+    .feature-caption .num{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
+    .feature-caption h3{
+      font-family:var(--serif);font-size:58px;font-weight:400;line-height:.96;margin:12px 0 0;
+    }
+    .feature-aside{
+      padding:70px 5vw;
+      display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .mini-photo{
+      width:76%;height:310px;align-self:flex-end;overflow:hidden;box-shadow:var(--shadow);
+    }
+    .feature-text{max-width:460px;margin-top:50px}
+    .feature-text p{font-size:14px;line-height:1.9;color:#6a5c59}
+    .round-link{
+      width:118px;height:118px;border-radius:50%;
+      border:1px solid rgba(93,17,31,.25);
+      display:grid;place-items:center;text-align:center;
+      text-transform:uppercase;letter-spacing:.12em;font-size:9px;
+      margin-top:28px;transition:.35s;
+    }
+    .round-link:hover{background:var(--wine);color:#fff;border-color:var(--wine);transform:rotate(-7deg)}
+
+    .gallery{padding:120px 4vw;background:#181012;color:white}
+    .gallery-head{
+      display:flex;justify-content:space-between;align-items:end;gap:40px;
+      padding:0 2vw 45px;
+    }
+    .gallery h2{
+      font-family:var(--serif);font-size:clamp(58px,8vw,120px);font-weight:400;line-height:.76;margin:0;
+    }
+    .gallery-head p{max-width:340px;color:rgba(255,255,255,.58);line-height:1.75;font-size:13px;margin:0}
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:1fr .7fr 1.2fr;
+      grid-template-rows:360px 260px;
+      gap:14px;
+    }
+    .g{position:relative;overflow:hidden}
+    .g img{transition:transform .75s ease,filter .75s ease;filter:saturate(.82)}
+    .g:hover img{transform:scale(1.05);filter:saturate(1)}
+    .g1{grid-row:1 / span 2}
+    .g2{grid-column:2}
+    .g3{grid-column:3}
+    .g4{grid-column:2 / span 2}
+    .g:after{
+      content:"";position:absolute;inset:0;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+      pointer-events:none;
+    }
+
+    .events{
+      display:grid;grid-template-columns:1fr 1fr;gap:8vw;
+      background:var(--paper);
+      align-items:start;
+    }
+    .event-list{border-top:1px solid var(--line);margin-top:10px}
+    .event-item{
+      display:grid;grid-template-columns:58px 1fr 26px;gap:18px;
+      align-items:center;padding:25px 0;border-bottom:1px solid var(--line);
+      transition:.3s;
+    }
+    .event-item:hover{padding-left:10px}
+    .event-item .no{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:17px}
+    .event-item h3{font-family:var(--serif);font-size:31px;font-weight:400;margin:0 0 5px}
+    .event-item p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+    .event-item .icon{font-size:21px;color:var(--wine)}
+
+    .contact{
+      position:relative;background:var(--wine);color:#fff;overflow:hidden;
+      padding-top:130px;padding-bottom:110px;
+    }
+    .contact:before{
+      content:"P";position:absolute;right:-3vw;top:-160px;
+      font-family:var(--serif);font-size:650px;line-height:1;color:rgba(255,255,255,.035);pointer-events:none;
+    }
+    .contact-wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:8vw}
+    .contact h2{margin-top:18px}
+    .contact h2 em{font-weight:400;color:var(--gold-light)}
+    .contact .section-label{color:var(--gold-light)}
+    .contact-info{display:grid;align-content:end;gap:23px;padding-bottom:8px}
+    .contact-row{border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
+    .contact-row small{
+      display:block;text-transform:uppercase;letter-spacing:.18em;color:rgba(255,255,255,.5);
+      font-size:9px;margin-bottom:7px;
+    }
+    .contact-row a,.contact-row span{font-family:var(--serif);font-size:27px}
+    .contact-row a:hover{color:var(--gold-light)}
+    .contact-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+    .contact .btn-gold{background:var(--cream)}
+    .contact .btn-ghost{border-color:rgba(255,255,255,.28)}
+
+    footer{
+      background:#120b0d;color:rgba(255,255,255,.62);
+      padding:28px 6vw;display:flex;justify-content:space-between;gap:20px;align-items:center;
+      font-size:10px;text-transform:uppercase;letter-spacing:.12em;
+    }
+    footer .footer-brand{font-family:var(--serif);font-size:20px;text-transform:none;letter-spacing:0;color:#fff}
+
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.in{opacity:1;transform:none}
+
+    @media(max-width:900px){
+      .nav-links{display:none}
+      .menu-btn{display:block}
+      .mobile-menu{
+        position:fixed;inset:0;background:rgba(29,17,20,.98);z-index:45;
+        display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;
+        opacity:0;visibility:hidden;transition:.3s;color:#fff;
+      }
+      .mobile-menu.open{opacity:1;visibility:visible}
+      .mobile-menu a{font-family:var(--serif);font-size:40px}
+      .hero{grid-template-columns:1fr;min-height:920px}
+      .hero-content{padding-top:180px;align-self:end;padding-bottom:140px}
+      h1{font-size:clamp(78px,21vw,135px)}
+      .hero-side{position:absolute;bottom:28px;right:0}
+      .intro,.events,.contact-wrap{grid-template-columns:1fr;gap:55px}
+      .feature{grid-template-columns:1fr}
+      .feature-main{min-height:650px}
+      .feature-aside{min-height:570px}
+      .mini-photo{width:65%;height:260px}
+      .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:430px 300px 300px}
+      .g1{grid-row:1;grid-column:1 / span 2}
+      .g2{grid-column:1}
+      .g3{grid-column:2}
+      .g4{grid-column:1 / span 2}
+    }
+
+    @media(max-width:620px){
+      .nav{padding:20px 20px}
+      .brand{font-size:10px}
+      .brand-mark{width:36px;height:36px}
+      .hero{min-height:820px}
+      .hero-content{padding:140px 22px 135px}
+      .hero-copy{font-size:14px}
+      .hero-side{padding:0 22px 28px}
+      .hero-side strong{font-size:22px}
+      .section{padding:85px 22px}
+      .intro h2,.events h2,.contact h2{font-size:52px}
+      .feature-main{min-height:580px}
+      .feature-caption{left:22px;right:22px;bottom:30px}
+      .feature-caption h3{font-size:44px}
+      .feature-aside{padding:55px 22px}
+      .mini-photo{width:78%;height:230px}
+      .gallery{padding:80px 14px}
+      .gallery-head{display:block;padding:0 8px 30px}
+      .gallery-head p{margin-top:28px}
+      .gallery-grid{grid-template-columns:1fr;grid-template-rows:420px 270px 270px 320px}
+      .g1,.g2,.g3,.g4{grid-column:1;grid-row:auto}
+      .events{gap:45px}
+      .event-item{grid-template-columns:40px 1fr 20px}
+      .event-item h3{font-size:27px}
+      .contact{padding-top:90px}
+      .contact-row a,.contact-row span{font-size:23px}
+      footer{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <nav class="nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">P</span>
+      <span>Passion Café</span>
+    </a>
+    <div class="nav-links">
+      <a href="#lugu">Meist</a>
+      <a href="#maitsed">Maitsed</a>
+      <a href="#galerii">Galerii</a>
+      <a href="#sundmused">Sündmused</a>
+      <a class="nav-cta" href="#kontakt">Kontakt</a>
+    </div>
+    <button class="menu-btn" aria-label="Ava menüü"><span></span><span></span></button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#lugu">Meist</a>
+    <a href="#maitsed">Maitsed</a>
+    <a href="#galerii">Galerii</a>
+    <a href="#sundmused">Sündmused</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="https://passioncafe.ee/wp-content/uploads/2025/07/DSC_0284-scaled.jpg" alt="Passion Café interjöör ja road">
+      </div>
+
+      <div class="hero-content">
+        <div class="eyebrow">Pärnu · Rüütli 39</div>
+        <h1>
+          Passion
+          <span class="small">Café & Restaurant</span>
+          <em>Café.</em>
+        </h1>
+        <p class="hero-copy">
+          Maitsed, mis ei sünni juhuslikult. Hetked, mille pärast tasub tagasi tulla.
+          Passion Café ühendab Pärnu südames hea toidu, sooja atmosfääri ja killukese luksust.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="tel:+3724426202">Broneeri laud <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#galerii">Avasta Passion</a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="line"></div>
+        <strong>Maitsed sünnivad<br>tunnetega.</strong>
+        <span>Passion Café · Pärnu</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Hea toit</span><span>Ilusad hetked</span><span>Pärnu süda</span><span>Passion</span><span>Kohtumispaik</span><span>Nauding</span>
+        <span>Hea toit</span><span>Ilusad hetked</span><span>Pärnu süda</span><span>Passion</span><span>Kohtumispaik</span><span>Nauding</span>
+      </div>
+    </div>
+
+    <section class="section intro" id="lugu">
+      <div class="reveal">
+        <div class="section-label">Meie lugu</div>
+        <h2>Üks koht.<br><em>Palju tundeid.</em></h2>
+      </div>
+      <div class="intro-copy reveal">
+        <p class="quote">“Passion ei ole lihtsalt nimi. See on viis, kuidas me tahame, et üks õhtu, lõuna või kohvipaus tunduks.”</p>
+        <p>
+          Pärnu südames asuv Passion Café on koht, kus kohtuvad kaasaegne köök,
+          hubane interjöör ja rahulikult kulgev aeg. Tule sõpradega, tähista olulist
+          päeva või peatu lihtsalt selleks, et nautida midagi head.
+        </p>
+      </div>
+    </section>
+
+    <section class="feature" id="maitsed">
+      <div class="feature-main reveal">
+        <img src="https://passioncafe.ee/wp-content/uploads/2025/07/503481230_1268742835254392_3346787387100393413_n.jpg" alt="Passion Café roog">
+        <div class="feature-caption">
+          <span class="num">01 · Maitse</span>
+          <h3>See hetk, kui<br>esimene amps üllatab.</h3>
+        </div>
+      </div>
+      <div class="feature-aside">
+        <div class="mini-photo reveal">
+          <img src="https://passioncafe.ee/wp-content/uploads/2025/07/DSC_0190-scaled.jpg" alt="Passion Café mereanniroog">
+        </div>
+        <div class="feature-text reveal">
+          <div class="section-label">Köök</div>
+          <p>
+            Meie jaoks algab hea restoranikogemus detailidest — maitsest, serveerimisest,
+            valgusest, muusikast ja sellest tundest, et kuskile pole kiire.
+          </p>
+          <a class="round-link" href="#kontakt">Tule<br>külla →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="galerii">
+      <div class="gallery-head reveal">
+        <h2>Passion<br><em>in detail.</em></h2>
+        <p>
+          Veidi värvi, veidi draamat ja palju maitset. Passion on loodud nii,
+          et ka argine lõuna võib tunduda väikese sündmusena.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="g g1 reveal"><img src="https://passioncafe.ee/wp-content/uploads/2025/07/DSC_0289-scaled.jpg" alt="Passion Café"></div>
+        <div class="g g2 reveal"><img src="https://passioncafe.ee/wp-content/uploads/2025/07/DSC_9976-Edit-scaled.jpg" alt="Passion Café"></div>
+        <div class="g g3 reveal"><img src="https://passioncafe.ee/wp-content/uploads/2025/07/DSC_0005-scaled.jpg" alt="Passion Café"></div>
+        <div class="g g4 reveal"><img src="https://passioncafe.ee/wp-content/uploads/2025/07/DSC_0130-scaled.jpg" alt="Passion Café"></div>
+      </div>
+    </section>
+
+    <section class="section events" id="sundmused">
+      <div class="reveal">
+        <div class="section-label">Rohkem kui õhtusöök</div>
+        <h2>Anna sündmusele<br><em>natuke Passionit.</em></h2>
+      </div>
+      <div class="event-list reveal">
+        <div class="event-item">
+          <span class="no">01</span>
+          <div><h3>Sünnipäevad</h3><p>Hubane koht, hea toit ja õige atmosfäär.</p></div>
+          <span class="icon">↗</span>
+        </div>
+        <div class="event-item">
+          <span class="no">02</span>
+          <div><h3>Ärilõunad</h3><p>Kohtumiseks, mis võiks olla veidi meeldivam.</p></div>
+          <span class="icon">↗</span>
+        </div>
+        <div class="event-item">
+          <span class="no">03</span>
+          <div><h3>Seltskonnad</h3><p>Koosviibimised ja grupid — küsi meilt võimalusi.</p></div>
+          <span class="icon">↗</span>
+        </div>
+        <div class="event-item">
+          <span class="no">04</span>
+          <div><h3>Suvised hetked</h3><p>Kui ilm lubab, naudi Pärnut ja head seltskonda väljas.</p></div>
+          <span class="icon">↗</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="kontakt">
+      <div class="contact-wrap">
+        <div class="reveal">
+          <div class="section-label">Kohtume Passionis</div>
+          <h2>Üks laud.<br>Üks õhtu.<br><em>Hea tunne.</em></h2>
+          <div class="contact-actions">
+            <a class="btn btn-gold" href="tel:+3724426202">Helista & broneeri <span class="arrow">→</span></a>
+            <a class="btn btn-ghost" href="mailto:info@passioncafe.ee">Kirjuta meile</a>
+          </div>
+        </div>
+
+        <div class="contact-info reveal">
+          <div class="contact-row">
+            <small>Asukoht</small>
+            <a href="https://www.google.com/maps/search/?api=1&query=R%C3%BC%C3%BCtli+39+P%C3%A4rnu" target="_blank" rel="noopener">Rüütli 39, Pärnu ↗</a>
+          </div>
+          <div class="contact-row">
+            <small>Telefon</small>
+            <a href="tel:+3724426202">+372 442 6202</a>
+          </div>
+          <div class="contact-row">
+            <small>E-post</small>
+            <a href="mailto:info@passioncafe.ee">info@passioncafe.ee</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="footer-brand">Passion Café</span>
+    <span>Rüütli 39 · Pärnu · Estonia</span>
+    <span>© <span id="year"></span> Passion Café</span>
+  </footer>
+
+  <script>
+    const menuBtn = document.querySelector('.menu-btn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      document.body.classList.toggle('menu-open');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      document.body.classList.remove('menu-open');
+    }));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
